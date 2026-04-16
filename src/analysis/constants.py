@@ -1,10 +1,6 @@
-"""Shared project constants.
+"""Shared project constants."""
 
-The constants in this module are intentionally limited to stable filesystem
-locations and raw dataset metadata. Data validation rules live in dedicated
-validation modules as the project evolves.
-"""
-
+from datetime import date
 from pathlib import Path
 
 
@@ -21,6 +17,70 @@ DAILY_DATA_PATH = RAW_DATA_DIR / DAILY_DATA_FILENAME
 RAW_README_PATH = RAW_DATA_DIR / RAW_README_FILENAME
 
 DATE_COLUMN = "dteday"
+
+COMMON_RAW_COLUMNS = (
+    "instant",
+    "dteday",
+    "season",
+    "yr",
+    "mnth",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "casual",
+    "registered",
+    "cnt",
+)
+
+HOURLY_RAW_COLUMNS = (
+    "instant",
+    "dteday",
+    "season",
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "casual",
+    "registered",
+    "cnt",
+)
+
+DAILY_RAW_COLUMNS = COMMON_RAW_COLUMNS
+
+COUNT_COLUMNS = ("casual", "registered", "cnt")
+NORMALIZED_WEATHER_COLUMNS = ("temp", "atemp", "hum", "windspeed")
+
+EXPECTED_START_DATE = date(2011, 1, 1)
+EXPECTED_END_DATE = date(2012, 12, 31)
+
+COMMON_CATEGORY_RANGES = {
+    "season": (1, 4),
+    "yr": (0, 1),
+    "mnth": (1, 12),
+    "holiday": (0, 1),
+    "weekday": (0, 6),
+    "workingday": (0, 1),
+    "weathersit": (1, 4),
+}
+
+HOURLY_CATEGORY_RANGES = {
+    **COMMON_CATEGORY_RANGES,
+    "hr": (0, 23),
+}
+
+DAILY_CATEGORY_RANGES = COMMON_CATEGORY_RANGES.copy()
 
 COMMON_RAW_DTYPES = {
     "instant": "int64",

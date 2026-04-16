@@ -4,7 +4,7 @@ Temporary project README for the initial repository setup.
 
 This repository will contain a reproducible data analysis project for bike-sharing demand patterns in an urban mobility context. The final project will use the UCI Bike Sharing dataset to analyze demand by time, weather conditions, and user type.
 
-At this stage, the repository contains the Python dependency baseline, local environment setup instructions, the raw UCI Bike Sharing dataset, and the first raw data loading module. The full analysis pipeline and reports will be added in later milestones.
+At this stage, the repository contains the Python dependency baseline, local environment setup instructions, the raw UCI Bike Sharing dataset, and the first raw data loading and validation modules. The full analysis pipeline and reports will be added in later milestones.
 
 ## Current Status
 
@@ -17,7 +17,7 @@ Available now:
 - local virtual environment setup instructions
 - raw dataset files under `data/raw/`
 - dataset provenance notes and checksums
-- raw data loading code under `src/analysis/`
+- raw data loading and validation code under `src/analysis/`
 - initial unit tests under `tests/`
 
 Not available yet:
@@ -134,12 +134,6 @@ Select:
 .venv/bin/python
 ```
 
-For this repository, the full path is:
-
-```text
-/Users/admin/Codes/Portfolio/urban-bike-demand-analysis/.venv/bin/python
-```
-
 You can verify the selected interpreter from the VS Code terminal:
 
 ```bash
@@ -149,7 +143,7 @@ which python
 Expected path:
 
 ```text
-/Users/admin/Codes/Portfolio/urban-bike-demand-analysis/.venv/bin/python
+/path/to/urban-bike-demand-analysis/.venv/bin/python
 ```
 
 ## Run Tests
@@ -160,7 +154,7 @@ The project uses a `src/` layout. Run tests with `PYTHONPATH=src`:
 PYTHONPATH=src python -m unittest discover tests
 ```
 
-At this stage, the tests verify that the raw hourly and daily CSV files can be loaded through the project code.
+At this stage, the tests verify that the raw hourly and daily CSV files can be loaded and validated through the project code.
 
 ## Load Raw Data
 
@@ -174,6 +168,23 @@ hourly = load_hourly_data()
 ```
 
 The loading layer reads raw files only. It does not clean, validate, aggregate, or write outputs.
+
+## Validate Raw Data
+
+Example usage from Python:
+
+```python
+from analysis.load import load_daily_data, load_hourly_data
+from analysis.validate import validate_daily_data, validate_hourly_data
+
+daily = load_daily_data()
+hourly = load_hourly_data()
+
+validate_daily_data(daily)
+validate_hourly_data(hourly)
+```
+
+Validation checks include required columns, date range, category ranges, non-negative counts, `cnt = casual + registered`, normalized weather fields, and duplicate key records.
 
 ## Development Notes
 
