@@ -4,7 +4,7 @@ Temporary project README for the initial repository setup.
 
 This repository will contain a reproducible data analysis project for bike-sharing demand patterns in an urban mobility context. The final project will use the UCI Bike Sharing dataset to analyze demand by time, weather conditions, and user type.
 
-At this stage, the repository only contains the Python dependency baseline and local environment setup instructions. The analysis pipeline, dataset, reports, and tests will be added in later milestones.
+At this stage, the repository contains the Python dependency baseline, local environment setup instructions, and the raw UCI Bike Sharing dataset. The analysis pipeline, reports, and tests will be added in later milestones.
 
 ## Current Status
 
@@ -15,10 +15,11 @@ Available now:
 - `requirements.txt`
 - `.gitignore`
 - local virtual environment setup instructions
+- raw dataset files under `data/raw/`
+- dataset provenance notes and checksums
 
 Not available yet:
 
-- dataset files
 - analysis source code
 - notebooks
 - reports
@@ -35,6 +36,40 @@ The project dependencies are intentionally minimal:
 - `pandas`
 - `numpy`
 - `matplotlib`
+
+## Dataset
+
+The raw dataset is stored under `data/raw/`.
+
+Current raw files:
+
+- `data/raw/Readme.txt`
+- `data/raw/day.csv`
+- `data/raw/hour.csv`
+- `data/raw/source_url.txt`
+- `data/raw/checksums.txt`
+
+Dataset source:
+
+- UCI Machine Learning Repository: <https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset>
+- DOI: <https://doi.org/10.24432/C5W894>
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The raw files must remain unchanged. Future transformations will write generated outputs to `data/processed/`.
+
+Verify raw data integrity:
+
+```bash
+shasum -a 256 -c data/raw/checksums.txt
+```
+
+Expected output:
+
+```text
+data/raw/Readme.txt: OK
+data/raw/day.csv: OK
+data/raw/hour.csv: OK
+```
 
 ## Local Setup
 

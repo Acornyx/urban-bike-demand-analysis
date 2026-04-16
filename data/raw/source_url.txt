@@ -1,0 +1,21 @@
+Dataset: Bike Sharing
+Source: UCI Machine Learning Repository
+Dataset URL: https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
+Download URL: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+DOI: https://doi.org/10.24432/C5W894
+Creator: Hadi Fanaee-T
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Access date: 2026-04-16
+
+Raw files stored in this directory:
+- Readme.txt
+- day.csv
+- hour.csv
+
+Data management note:
+The raw files must remain unchanged. Any cleaning, enrichment, filtering, or
+aggregation must be implemented in source code and written to data/processed/.
+
+Attribution note:
+When publishing analysis outputs derived from this dataset, cite the UCI Machine
+Learning Repository dataset page and the dataset DOI listed above.
