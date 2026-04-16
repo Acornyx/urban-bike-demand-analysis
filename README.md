@@ -4,7 +4,7 @@ Temporary project README for the initial repository setup.
 
 This repository will contain a reproducible data analysis project for bike-sharing demand patterns in an urban mobility context. The final project will use the UCI Bike Sharing dataset to analyze demand by time, weather conditions, and user type.
 
-At this stage, the repository contains the Python dependency baseline, local environment setup instructions, and the raw UCI Bike Sharing dataset. The analysis pipeline, reports, and tests will be added in later milestones.
+At this stage, the repository contains the Python dependency baseline, local environment setup instructions, the raw UCI Bike Sharing dataset, and the first raw data loading module. The full analysis pipeline and reports will be added in later milestones.
 
 ## Current Status
 
@@ -17,14 +17,14 @@ Available now:
 - local virtual environment setup instructions
 - raw dataset files under `data/raw/`
 - dataset provenance notes and checksums
+- raw data loading code under `src/analysis/`
+- initial unit tests under `tests/`
 
 Not available yet:
 
-- analysis source code
 - notebooks
 - reports
 - figures
-- tests
 - runnable analysis pipeline
 
 ## Requirements
@@ -111,6 +111,69 @@ python -c "import pandas, numpy, matplotlib; print('Environment ready')"
 ```
 
 If the command prints `Environment ready`, the local Python environment is correctly configured.
+
+### VS Code Interpreter
+
+If you use VS Code, select the project virtual environment as the Python interpreter. Otherwise, Pylance may show import errors such as `Import "pandas" could not be resolved from source` even when the package is installed.
+
+Open the Command Palette:
+
+```text
+Cmd + Shift + P
+```
+
+Run:
+
+```text
+Python: Select Interpreter
+```
+
+Select:
+
+```text
+.venv/bin/python
+```
+
+For this repository, the full path is:
+
+```text
+/Users/admin/Codes/Portfolio/urban-bike-demand-analysis/.venv/bin/python
+```
+
+You can verify the selected interpreter from the VS Code terminal:
+
+```bash
+which python
+```
+
+Expected path:
+
+```text
+/Users/admin/Codes/Portfolio/urban-bike-demand-analysis/.venv/bin/python
+```
+
+## Run Tests
+
+The project uses a `src/` layout. Run tests with `PYTHONPATH=src`:
+
+```bash
+PYTHONPATH=src python -m unittest discover tests
+```
+
+At this stage, the tests verify that the raw hourly and daily CSV files can be loaded through the project code.
+
+## Load Raw Data
+
+Example usage from Python:
+
+```python
+from analysis.load import load_daily_data, load_hourly_data
+
+daily = load_daily_data()
+hourly = load_hourly_data()
+```
+
+The loading layer reads raw files only. It does not clean, validate, aggregate, or write outputs.
 
 ## Development Notes
 
