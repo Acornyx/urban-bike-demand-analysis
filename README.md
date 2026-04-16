@@ -28,7 +28,7 @@ Not available yet:
 
 ## Requirements
 
-Use Python 3.10 or newer.
+Use Python 3.13.2 for development. Python 3.10 or newer should work, but the project is currently validated with Python 3.13.2.
 
 The project dependencies are intentionally minimal:
 
@@ -102,4 +102,3 @@ Future versions of this repository will generate:
 - static figures under `reports/figures/`
 - a written findings report under `reports/findings.md`
 - automated validation and unit tests
-
